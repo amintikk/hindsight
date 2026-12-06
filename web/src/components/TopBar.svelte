@@ -153,6 +153,8 @@
   .ind span { font-weight: 600; }
   .acct { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 10px; background: var(--surface-2); color: var(--text-2); max-width: 210px; min-width: 0; flex-shrink: 1; transition: background .2s; }
   .acct:hover { background: var(--surface-3); }
+  .acct :global(svg), .acct .ae { flex: none; }
+  .acct .an { min-width: 0; }
   .an { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ae { font-weight: 650; font-size: 12px; }
   .actions .lbl { margin-left: 2px; }
