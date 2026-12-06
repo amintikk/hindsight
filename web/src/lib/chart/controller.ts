@@ -28,7 +28,7 @@ function theme() {
     base: dark ? 'dark' : 'light',
     accent: css('--accent') || '#6b6bff',
     radius: 'md',
-    font: "'Inter Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    font: "'Archivo Variable', system-ui, sans-serif",
     colors: { background: css('--chart-bg') || (dark ? '#0b0b0f' : '#ffffff') },
   } as any);
 }

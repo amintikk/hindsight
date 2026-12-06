@@ -189,8 +189,15 @@
 <DeployDialog />
 <IndicatorsDialog bind:open={app.indicatorsOpen} />
 
+<div class="sr-only" role="status" aria-live="polite">{app.toast?.text ?? ''}</div>
 {#if app.toast}
-  <div class="toast glass {app.toast.tone ?? ''}" transition:glass={{ y: 16, duration: 320 }}>{app.toast.text}</div>
+  <div class="toast glass {app.toast.tone ?? ''}" transition:glass={{ y: 16, duration: 320 }}>
+    <span>{app.toast.text}</span>
+    {#if app.toast.action}
+      {@const act = app.toast.action}
+      <button class="toast-act" onclick={() => { act.run(); app.toast = null; }}>{act.label}</button>
+    {/if}
+  </div>
 {/if}
 
 <style>
@@ -213,6 +220,9 @@
   .speed { width: 72px; height: 30px; }
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 14px; box-shadow: var(--shadow-pop); font-weight: 550; z-index: 100; }
   .toast.down { color: var(--down); }
+  .toast { display: flex; align-items: center; gap: 14px; }
+  .toast-act { font-weight: 650; color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 760px) {
     .app { height: 100dvh; }
     .replay { bottom: 12px; left: 8px; right: 8px; transform: none; gap: 4px; padding: 6px 6px 6px 12px; }

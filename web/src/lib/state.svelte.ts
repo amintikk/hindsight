@@ -38,7 +38,7 @@ export const app = $state({
   symbol: load<SymbolInfo>('hs.symbol', DEFAULT_SYMBOL),
   tf: load<string>('hs.tf', '1D'),
   range: load<Range>('hs.range', 'MAX'),
-  theme: load<'system' | 'dark' | 'light'>('hs.themePref', 'system'),
+  theme: load<'system' | 'dark' | 'light'>('hs.themePref', 'dark'),
   source: load<string>('hs.source', EXAMPLES[0].source),
   scriptId: load<string | null>('hs.scriptId', null),
   saved: load<SavedScript[]>('hs.saved', []),
@@ -65,7 +65,7 @@ export const app = $state({
   barsLoaded: 0,
   // picking: waiting for the user to click the bar (or choose the date) the replay starts from
   replay: { active: false, playing: false, picking: false, cursor: null as number | null, remaining: 0 },
-  toast: null as { text: string; tone?: 'up' | 'down' } | null,
+  toast: null as { text: string; tone?: 'up' | 'down'; action?: { label: string; run: () => void } } | null,
   mobile: typeof window !== 'undefined' && matchMedia(MOBILE_MQ).matches,
   mview: 'chart' as MobileView,
   moreOpen: false,
@@ -95,10 +95,10 @@ export function persist() {
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
-export function toast(text: string, tone?: 'up' | 'down') {
-  app.toast = { text, tone };
+export function toast(text: string, tone?: 'up' | 'down', action?: { label: string; run: () => void }) {
+  app.toast = { text, tone, action };
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (app.toast = null), 3200);
+  toastTimer = setTimeout(() => (app.toast = null), action ? 6000 : 3200);
 }
 
 export function applyTheme() {

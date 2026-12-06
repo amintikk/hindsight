@@ -1,1 +1,1 @@
-{ "name": "Hindsight", "short_name": "Hindsight", "start_url": "/app", "display": "standalone", "background_color": "#0b0b0f", "theme_color": "#0b0b0f", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{ "name": "Hindsight", "short_name": "Hindsight", "start_url": "/app", "display": "standalone", "background_color": "#141413", "theme_color": "#141413", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

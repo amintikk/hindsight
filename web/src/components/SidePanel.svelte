@@ -9,7 +9,6 @@
   import CircleX from '@lucide/svelte/icons/circle-x';
   import FileCode from '@lucide/svelte/icons/file-code';
   import ChartCandlestick from '@lucide/svelte/icons/chart-candlestick';
-  import Download from '@lucide/svelte/icons/download';
   import { app, persist, toast, type SavedScript } from '../lib/state.svelte.ts';
   import { controller } from '../lib/chart/controller.ts';
   import { EXAMPLES } from '../../../shared/examples.ts';
@@ -47,9 +46,16 @@
   }
 
   function remove(id: string) {
-    app.saved = app.saved.filter((s) => s.id !== id);
-    if (app.scriptId === id) app.scriptId = null;
+    const before = app.saved;
+    const wasOpen = app.scriptId === id;
+    const gone = before.find((s) => s.id === id);
+    app.saved = before.filter((s) => s.id !== id);
+    if (wasOpen) app.scriptId = null;
     persist();
+    toast(`Deleted “${gone?.name ?? 'script'}”`, undefined, {
+      label: 'Undo',
+      run: () => { app.saved = before; if (wasOpen) app.scriptId = id; persist(); },
+    });
   }
 
   async function addToChart(source: string, name: string) {
@@ -58,14 +64,6 @@
     else toast(`Added “${name}” to the chart`);
   }
 
-  function exportScript() {
-    const blob = new Blob([app.source], { type: 'text/plain' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `${scriptName.replace(/[^\w-]+/g, '_')}.pine`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
 </script>
 
 <aside class="panel glass" class:mobile={app.mobile} transition:glass={app.mobile ? { y: 14, duration: 300 } : { x: 40, duration: 380 }}>
@@ -87,7 +85,6 @@
         <span class="kind">{isStrategy ? 'Strategy' : 'Indicator'}</span>
       </div>
       <div class="tools">
-        <button class="btn icon ghost" title="Download .pine" onclick={exportScript}><Download size={15} /></button>
         <button class="btn icon ghost" title="Save to library" onclick={saveScript}><Save size={15} /></button>
         {#if isStrategy}<button class="btn icon ghost" title="Deploy to a demo account (forward test)" onclick={() => (acc.deployOpen = true)}><Rocket size={15} /></button>{/if}
         <button class="btn primary run" onclick={onrun} disabled={app.running} title="Run on chart (⌘↵)">
@@ -100,7 +97,7 @@
       <Editor value={app.source} onchange={(v) => { app.source = v; persist(); }} onrun={onrun} />
     </div>
     {#if app.error}
-      <div class="err" transition:slide={{ duration: 240 }}>
+      <div class="err" role="alert" transition:slide={{ duration: 240 }}>
         <CircleX size={15} />
         <span>{app.error}</span>
       </div>
@@ -116,7 +113,7 @@
               <span class="it-name">{s.name}</span>
               <span class="it-desc faint">Edited {new Date(s.updated).toLocaleDateString()}</span>
             </button>
-            <button class="btn icon ghost" title="Delete" onclick={() => remove(s.id)}><Trash size={14} /></button>
+            <button class="btn icon ghost" title="Delete" aria-label="Delete {s.name}" onclick={() => remove(s.id)}><Trash size={14} /></button>
           </div>
         {/each}
       {/if}

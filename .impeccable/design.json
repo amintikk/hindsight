@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T01:51:39+00:00",
+  "title": "Design System: Hindsight",
+  "extensions": {
+    "colorMeta": {
+      "uv": {
+        "role": "primary",
+        "displayName": "Forensic UV",
+        "canonical": "#8b7dff",
+        "tonalRamp": [
+          "#17132e",
+          "#262050",
+          "#3a3279",
+          "#5247a8",
+          "#6d61d6",
+          "#8b7dff",
+          "#b4abff",
+          "#e2deff"
+        ]
+      },
+      "uv-hi": {
+        "role": "primary",
+        "displayName": "UV Bright",
+        "canonical": "#a397ff",
+        "tonalRamp": [
+          "#1b1736",
+          "#2c2658",
+          "#433a84",
+          "#5f54b3",
+          "#7e72e0",
+          "#a397ff",
+          "#c6bfff",
+          "#ebe8ff"
+        ]
+      },
+      "uv-ink": {
+        "role": "primary",
+        "displayName": "UV Ink",
+        "canonical": "#121024",
+        "tonalRamp": [
+          "#121024",
+          "#1f1c3a",
+          "#2f2b52",
+          "#433e6c",
+          "#5d5888",
+          "#7c78a6",
+          "#a6a3c6",
+          "#d6d4e8"
+        ]
+      },
+      "uv-soft": {
+        "role": "primary",
+        "displayName": "UV Wash",
+        "canonical": "rgba(139, 125, 255, 0.18)",
+        "tonalRamp": [
+          "rgba(139,125,255,0.04)",
+          "rgba(139,125,255,0.08)",
+          "rgba(139,125,255,0.12)",
+          "rgba(139,125,255,0.18)",
+          "rgba(139,125,255,0.26)",
+          "rgba(139,125,255,0.36)",
+          "rgba(139,125,255,0.5)",
+          "rgba(139,125,255,0.7)"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Graphite Desk",
+        "canonical": "#141413",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#141413",
+          "#1b1b19",
+          "#22221f",
+          "#3a3935",
+          "#6b6962",
+          "#a9a69d",
+          "#ece8de"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Report Sheet",
+        "canonical": "#1b1b19",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#141413",
+          "#1b1b19",
+          "#22221f",
+          "#3a3935",
+          "#6b6962",
+          "#a9a69d",
+          "#ece8de"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet Fold",
+        "canonical": "#22221f",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#141413",
+          "#1b1b19",
+          "#22221f",
+          "#3a3935",
+          "#6b6962",
+          "#a9a69d",
+          "#ece8de"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(236, 232, 222, 0.11)",
+        "tonalRamp": [
+          "rgba(236,232,222,0.05)",
+          "rgba(236,232,222,0.08)",
+          "rgba(236,232,222,0.11)",
+          "rgba(236,232,222,0.15)",
+          "rgba(236,232,222,0.2)",
+          "rgba(236,232,222,0.3)",
+          "rgba(236,232,222,0.45)",
+          "rgba(236,232,222,0.6)"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(236, 232, 222, 0.2)",
+        "tonalRamp": [
+          "rgba(236,232,222,0.05)",
+          "rgba(236,232,222,0.08)",
+          "rgba(236,232,222,0.11)",
+          "rgba(236,232,222,0.15)",
+          "rgba(236,232,222,0.2)",
+          "rgba(236,232,222,0.3)",
+          "rgba(236,232,222,0.45)",
+          "rgba(236,232,222,0.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "#ece8de",
+        "tonalRamp": [
+          "#1f1e1b",
+          "#3a3935",
+          "#57554f",
+          "#79766e",
+          "#9d9a91",
+          "#c3bfb5",
+          "#ece8de",
+          "#f8f6f0"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 76",
+        "canonical": "rgba(236, 232, 222, 0.76)",
+        "tonalRamp": [
+          "#1f1e1b",
+          "#3a3935",
+          "#57554f",
+          "#79766e",
+          "#9d9a91",
+          "#c3bfb5",
+          "#ece8de",
+          "#f8f6f0"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 60",
+        "canonical": "rgba(236, 232, 222, 0.6)",
+        "tonalRamp": [
+          "#1f1e1b",
+          "#3a3935",
+          "#57554f",
+          "#79766e",
+          "#9d9a91",
+          "#c3bfb5",
+          "#ece8de",
+          "#f8f6f0"
+        ]
+      },
+      "pass": {
+        "role": "tertiary",
+        "displayName": "Reliable Green",
+        "canonical": "#6cc788",
+        "tonalRamp": [
+          "#0f2417",
+          "#1a3d27",
+          "#285c3b",
+          "#3a8253",
+          "#52a76d",
+          "#6cc788",
+          "#a3dfb5",
+          "#dcf3e3"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Doubtful Amber",
+        "canonical": "#f0aa3c",
+        "tonalRamp": [
+          "#2b1c06",
+          "#4a310c",
+          "#6f4a13",
+          "#9a681c",
+          "#c78828",
+          "#f0aa3c",
+          "#f6cd8a",
+          "#fcecd2"
+        ]
+      },
+      "fail": {
+        "role": "tertiary",
+        "displayName": "Overfit Red",
+        "canonical": "#ef6150",
+        "tonalRamp": [
+          "#2c0e0a",
+          "#4d1912",
+          "#74261c",
+          "#a03628",
+          "#c94a3a",
+          "#ef6150",
+          "#f5a195",
+          "#fcdcd7"
+        ]
+      },
+      "code-string": {
+        "role": "neutral",
+        "displayName": "Code String",
+        "canonical": "#e3c08a",
+        "tonalRamp": [
+          "#2a2010",
+          "#47371c",
+          "#6a532b",
+          "#90713d",
+          "#b89452",
+          "#e3c08a",
+          "#efd8b4",
+          "#f9efe0"
+        ]
+      },
+      "code-number": {
+        "role": "neutral",
+        "displayName": "Code Number",
+        "canonical": "#9fd4b0",
+        "tonalRamp": [
+          "#13261a",
+          "#22412d",
+          "#346145",
+          "#4c8662",
+          "#70ac85",
+          "#9fd4b0",
+          "#c7e7d1",
+          "#ecf7ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The case title only: the one H1 that states the verdict."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads; the closing CTA scales it up."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ledger terms, findings heads, figure numbers."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "The verdict word only, uppercase, 125% width."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose in ink-2, 46-68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels inside ruled fields, condensed 90%, sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, terminal, chart tooltips and axes only."
+      },
+      "app-body": {
+        "displayName": "App Body",
+        "purpose": "Dense app workspace base, tabular figures throughout."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "All landing and report surfaces: depth is tonal (desk to sheet to sheet-2)."
+      },
+      {
+        "name": "app-overlay",
+        "value": "0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 50px -20px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.35)",
+        "purpose": "App panels floating above the chart."
+      },
+      {
+        "name": "app-popover",
+        "value": "0 30px 80px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08)",
+        "purpose": "App menus and dropdowns."
+      },
+      {
+        "name": "app-glass",
+        "value": "backdrop-filter: saturate(180%) blur(8px); background: rgba(27,27,25,0.5)",
+        "purpose": "Frosted glass on app chart overlays only, applied on a ::after layer."
+      },
+      {
+        "name": "field-focus-halo",
+        "value": "0 0 0 3px rgba(139,125,255,0.18)",
+        "purpose": "App field focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing on landing and app entrances."
+      },
+      {
+        "name": "ease-app",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "App background and theme transitions."
+      },
+      {
+        "name": "control",
+        "value": "0.18s",
+        "purpose": "Button fill and press."
+      },
+      {
+        "name": "chart-trace",
+        "value": "1600ms, progress = 1 - 2^(-10k)",
+        "purpose": "Exhibit chart draws left to right once."
+      },
+      {
+        "name": "stamp-press",
+        "value": "0.42s ease-out; scale 1.14 to 1, blur 3px to 0",
+        "purpose": "Verdict stamp lands once after the trace; skipped under reduced motion."
+      },
+      {
+        "name": "glass-pop",
+        "value": "0.26s ease-out; translateY(-6px) scale(0.98) to rest",
+        "purpose": "App popover entrance, transform only so the frost is whole from frame one."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "tablet",
+        "value": "1080px"
+      },
+      {
+        "name": "container",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The only action style on the landing: solid UV, near-square.",
+      "html": "<button class=\"ds-btn\">Backtest a strategy</button>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border:0;border-radius:2px;background:var(--uv);color:var(--uv-ink);font:650 15px/1 var(--font);font-stretch:105%;cursor:pointer;transition:background-color .18s var(--ease-out),transform .18s var(--ease-out)}.ds-btn:hover{background:var(--uv-hi)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--uv-hi);outline-offset:3px}"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "button",
+      "refersTo": "link-arrow",
+      "description": "Secondary action beside a primary button; underlined ink with a moving arrow.",
+      "html": "<a class=\"ds-link\" href=\"#\">Connect an AI agent</a>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-link{display:inline-flex;align-items:center;gap:6px;font:600 17px var(--font);color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.3em}.ds-link::after{content:'\\2192';transition:transform .2s var(--ease-out)}.ds-link:hover{text-decoration-color:var(--ink)}.ds-link:hover::after{transform:translateX(3px)}.ds-link:focus-visible{outline:2px solid var(--uv-hi);outline-offset:3px}"
+    },
+    {
+      "name": "Case Head",
+      "kind": "custom",
+      "refersTo": "case-field",
+      "description": "Form row of ruled fields; labels sit inside each field.",
+      "html": "<dl class=\"ds-case\"><div><dt>Strategy</dt><dd>EMA Cross 21/55</dd></div><div><dt>Market</dt><dd>BINANCE:BTCUSDT · 1D</dd></div><div><dt>Bars</dt><dd>3,399</dd></div></dl>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-case{display:grid;grid-template-columns:1.5fr 1.3fr .7fr;margin:0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule);background:var(--desk);font-family:var(--font);color:var(--ink)}.ds-case>div{padding:9px 14px 10px;border-left:1px solid var(--rule)}.ds-case>div:first-child{border-left:0;padding-left:0}.ds-case dt{font-size:13px;font-stretch:90%;color:var(--ink-3)}.ds-case dd{margin:1px 0 0;font-size:15px;font-weight:550;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Verdict Stamp",
+      "kind": "custom",
+      "refersTo": "verdict-stamp",
+      "description": "Double-ruled rubber stamp in the verdict ink; the only uppercase in the system.",
+      "html": "<p class=\"ds-stamp\"><span class=\"w\">Doubtful</span><span class=\"s\">60<small>/100</small></span></p>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-stamp{display:inline-grid;justify-items:center;gap:2px;margin:12px;padding:10px 18px 12px;color:var(--warn);border:3px solid currentColor;outline:1px solid currentColor;outline-offset:3px;background:color-mix(in srgb,var(--sheet) 88%,transparent);text-transform:uppercase;line-height:1;font-family:var(--font)}.ds-stamp .w{font-weight:800;font-stretch:125%;font-size:30px;letter-spacing:.04em}.ds-stamp .s{font-weight:700;font-size:15px;letter-spacing:.02em}.ds-stamp small{font-size:inherit;opacity:.75}"
+    },
+    {
+      "name": "Report Table",
+      "kind": "card",
+      "refersTo": "report-cell",
+      "description": "Sheet table of checks with status glyph-words and a sheet-fold total row.",
+      "html": "<table class=\"ds-report\"><thead><tr><th>Check</th><th>Result</th><th class=\"r\">Score</th></tr></thead><tbody><tr><th>Higher costs</th><td><span class=\"ok\">Pass</span></td><td class=\"r\">10 / 10</td></tr><tr><th>Profit concentration</th><td><span class=\"wn\">Warning</span></td><td class=\"r\">5 / 10</td></tr></tbody><tfoot><tr><th>Score</th><td><span class=\"dv\">Doubtful</span></td><td class=\"r\">60 / 100</td></tr></tfoot></table>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-report{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--rule);font:15px/1.45 var(--font);color:var(--ink-2)}.ds-report th,.ds-report td{padding:13px 18px;text-align:left;border-top:1px solid var(--rule)}.ds-report thead th{font-weight:500;font-stretch:90%;font-size:13px;color:var(--ink-3);padding:11px 18px}.ds-report tbody th{font-weight:600;color:var(--ink)}.ds-report .r{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}.ds-report tfoot th,.ds-report tfoot td{border-top:1px solid var(--rule-2);background:var(--sheet-2);color:var(--ink);font-weight:650}.ok{color:var(--pass);font-weight:600}.wn{color:var(--warn);font-weight:600}.dv{color:var(--warn);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:.04em}"
+    },
+    {
+      "name": "Tabs with Copy",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Text tabs with a UV underline on the selected tab; copy button flush right.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Claude Code</button><button role=\"tab\" aria-selected=\"false\">Cursor</button><button class=\"cp\">Copy</button></div>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-tabs{display:flex;border-bottom:1px solid var(--rule);background:var(--sheet);font-family:var(--font)}.ds-tabs [role=tab]{appearance:none;border:0;background:none;color:var(--ink-3);font:600 14px/1 var(--font);padding:13px 16px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}.ds-tabs [role=tab]:hover{color:var(--ink)}.ds-tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--uv)}.ds-tabs .cp{margin-left:auto;appearance:none;border:0;border-left:1px solid var(--rule);background:none;color:var(--ink-2);font:600 14px/1 var(--font);padding:0 18px;cursor:pointer}.ds-tabs .cp:hover{color:var(--ink);background:var(--sheet-2)}.ds-tabs button:focus-visible{outline:2px solid var(--uv-hi);outline-offset:-2px}"
+    },
+    {
+      "name": "Landing Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky desk bar with hairline bottom, wide wordmark, ink-2 links, small primary button.",
+      "html": "<header class=\"ds-nav\"><a class=\"b\" href=\"#\">Hindsight</a><nav><a href=\"#\">The checks</a><a href=\"#\">Pine</a><a href=\"#\">Agents</a></nav><a class=\"go\" href=\"#\">Open the app</a></header>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-nav{display:flex;align-items:center;gap:32px;height:60px;padding:0 24px;background:var(--desk);border-bottom:1px solid var(--rule);font-family:var(--font)}.ds-nav .b{color:var(--ink);font-weight:700;font-stretch:112%;font-size:18px;text-decoration:none}.ds-nav nav{display:flex;gap:24px;margin-right:auto}.ds-nav nav a{color:var(--ink-2);font-size:15px;text-decoration:none}.ds-nav nav a:hover{color:var(--ink)}.ds-nav .go{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:2px;background:var(--uv);color:var(--uv-ink);font:650 14px/1 var(--font);text-decoration:none}.ds-nav .go:hover{background:var(--uv-hi)}.ds-nav a:focus-visible{outline:2px solid var(--uv-hi);outline-offset:3px}"
+    },
+    {
+      "name": "App Field",
+      "kind": "input",
+      "refersTo": "app-field",
+      "description": "Dense 30px app input; UV border shift plus wash halo on focus.",
+      "html": "<input class=\"ds-field\" placeholder=\"Search 2,704 markets\">",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-field{height:30px;padding:0 10px;border-radius:4px;border:1px solid rgba(236,232,222,.1);background:rgba(236,232,222,.05);color:var(--ink);font:13px var(--font);outline:none;width:240px;transition:border-color .2s,background .2s,box-shadow .2s}.ds-field::placeholder{color:var(--ink-3)}.ds-field:focus{border-color:color-mix(in srgb,var(--uv) 60%,transparent);box-shadow:0 0 0 3px rgba(139,125,255,.18);background:transparent}"
+    },
+    {
+      "name": "App Button",
+      "kind": "button",
+      "refersTo": "app-button",
+      "description": "Dense app button: translucent ink fill, primary in UV.",
+      "html": "<button class=\"ds-abtn\">Indicators</button> <button class=\"ds-abtn p\">Run backtest</button>",
+      "css": ":root{--desk:#141413;--sheet:#1b1b19;--sheet-2:#22221f;--rule:rgba(236,232,222,.11);--rule-2:rgba(236,232,222,.2);--ink:#ece8de;--ink-2:rgba(236,232,222,.76);--ink-3:rgba(236,232,222,.6);--uv:#8b7dff;--uv-hi:#a397ff;--uv-ink:#121024;--pass:#6cc788;--warn:#f0aa3c;--fail:#ef6150;--font:\"Archivo Variable\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-abtn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:0;border-radius:4px;background:rgba(236,232,222,.05);color:var(--ink);font:550 12.5px var(--font);letter-spacing:-.005em;cursor:pointer;transition:background .2s cubic-bezier(.32,.72,0,1),transform .25s var(--ease-out)}.ds-abtn:hover{background:rgba(236,232,222,.09)}.ds-abtn:active{transform:translateY(1px)}.ds-abtn.p{background:var(--uv);color:var(--uv-ink)}.ds-abtn.p:hover{background:var(--uv-hi)}.ds-abtn:focus-visible{outline:2px solid var(--uv);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Case File",
+    "overview": "**Creative North Star: \"The Case File\"**\n\nEach surface reads as a forensic report on one strategy. Graphite report sheets lie on a slightly darker graphite desk. The neutrals are warm, with no blue cast. Structure comes from hairline rules that behave like the fields of a printed form, and each label sits inside its own field. The verdict leads the page and the chart is presented as the exhibit that supports it. Nothing glows and nothing floats. The page earns trust because it reads like paperwork.\n\nThe page is dense but calm: one sans family set at several widths, tabular figures throughout, and a single UV-violet accent working like a forensic lamp. It marks what you can act on and the line of the strategy being examined. Verdict inks (amber, green, red) carry meaning and nothing else. They appear only as stamps and status glyphs. The app at `/app` uses the same tokens in dark mode. Its one sanctioned exception is frosted glass on the overlays that float above the live chart, which the owner kept on purpose because the chart has to stay readable through them.\n\nConfirmed rejections (PRODUCT.md anti-references): gradient text, aurora blobs, neon glows, glass cards on content surfaces, bento grids of icon tiles, pulsing badges, fake OS windows, stat strips, marquees, and the centred gradient hero laid over a product screenshot.",
+    "keyCharacteristics": [
+      "Graphite desk/sheet layering with warm ink; dark by default.",
+      "Hairline rules as form fields; labels inside the field, not above floating values.",
+      "One accent (UV violet) for actions, focus and the strategy line.",
+      "Verdict inks only as stamps and status glyphs.",
+      "Archivo Variable everywhere; the width axis expands for headings and the stamp.",
+      "Square corners, 2px at most on landing controls; no shadows on content."
+    ],
+    "rules": [
+      {
+        "name": "The Forensic Lamp Rule",
+        "body": "UV violet marks only actions, focus, selection and the strategy line under examination. A violet element that cannot be clicked and is not the strategy is a defect.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-As-Evidence Rule",
+        "body": "Green, amber and red appear only as verdict stamps, status glyphs, trade keys and signed figures. They never fill a background panel or tint a card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Graphite Rule",
+        "body": "Neutrals derive from the warm ink rgb(236, 232, 222) laid over the near-neutral graphite desk. Blue-grey neutrals do not belong here.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width-Axis Rule",
+        "body": "Hierarchy comes from `font-stretch` first, then weight. Use 90% for labels, 100% for text, 112% for headings and 125% for the verdict. A second display family is never added.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every measured number uses `tabular-nums lining-nums`. In the app, the whole body sets `tnum`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase-Is-A-Verdict Rule",
+        "body": "Uppercase is reserved for the verdict word. Labels, buttons and headings stay in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Has-No-Shadow Rule",
+        "body": "Report surfaces (sheets, tables, exhibits, landing controls) never carry a shadow, glow or blur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass-Over-Chart-Only Rule",
+        "body": "Frosted glass is allowed only on app overlays that float above the live chart. It never appears on the landing page, on content cards or on report sheets.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every surface from desk → sheet → sheet-2 layering and 1px hairlines in `rule` / `rule-2`.",
+      "Do put labels inside their ruled fields (13px, 90% width, `ink-3`), with the value directly below.",
+      "Do reserve UV violet (#8b7dff) for actions, focus, selection and the strategy line.",
+      "Do use the width axis for hierarchy: 112% for headings, 125% only for the verdict.",
+      "Do set every measured figure in tabular lining numerals, and take every figure from a real run or live data.",
+      "Do keep landing corners at 0 or 2px.",
+      "Do honour reduced motion: the signature chart trace and stamp press run once, or not at all."
+    ],
+    "donts": [
+      "Don't use gradient text, aurora blobs, neon glows, bento grids of icon tiles, pulsing badges, fake OS windows, stat strips or marquees.",
+      "Don't put glass, blur or shadows on landing or report surfaces. Glass belongs only to app overlays that float above the chart.",
+      "Don't use green, amber or red as fills or decoration. They are verdict inks only.",
+      "Don't add a second accent hue or a blue-grey neutral.",
+      "Don't set labels, buttons or headings in uppercase. Uppercase is the verdict's.",
+      "Don't add a second display family. Archivo at its widths does all display work."
+    ]
+  }
+}

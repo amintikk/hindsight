@@ -70,7 +70,7 @@
   <div class="tf">
     <Segmented options={tfOptions} value={tfKey(app.tf)} onchange={onTf} />
     <div class="custom">
-      <button class="btn icon ghost" title="Custom timeframe" onclick={() => (customOpen = !customOpen)}><ChevronDown size={15} /></button>
+      <button class="btn icon ghost" title="Custom timeframe" aria-label="Custom timeframe" onclick={() => (customOpen = !customOpen)}><ChevronDown size={15} /></button>
       {#if customOpen}
         <div class="pop glass glass-pop">
           <span class="label">Custom timeframe</span>
@@ -109,15 +109,15 @@
   </button>
 
   <div class="actions">
-    <button class="btn icon ghost" class:on={app.replay.active || app.replay.picking} title="Bar replay" onclick={onReplay}><Rewind size={17} /></button>
-    <button class="btn icon ghost" class:on={app.testerOpen} title="Strategy tester" onclick={() => (app.testerOpen = !app.testerOpen)}><PanelBottom size={17} /></button>
-    <button class="btn icon ghost" class:on={app.panelOpen} title="Pine editor" onclick={() => (app.panelOpen = !app.panelOpen)}><PanelRight size={17} /></button>
+    <button class="btn icon ghost" class:on={app.replay.active || app.replay.picking} title="Bar replay" aria-label="Bar replay" aria-pressed={app.replay.active || app.replay.picking} onclick={onReplay}><Rewind size={17} /><span class="lbl">Replay</span></button>
+    <button class="btn icon ghost" class:on={app.testerOpen} title="Strategy tester" aria-label="Strategy tester" aria-pressed={app.testerOpen} onclick={() => (app.testerOpen = !app.testerOpen)}><PanelBottom size={17} /><span class="lbl">Tester</span></button>
+    <button class="btn icon ghost" class:on={app.panelOpen} title="Pine editor" aria-label="Pine editor" aria-pressed={app.panelOpen} onclick={() => (app.panelOpen = !app.panelOpen)}><PanelRight size={17} /><span class="lbl">Editor</span></button>
     <span class="sep"></span>
     <button class="btn ghost agents" onclick={() => (app.agentsOpen = true)} title="Connect AI agents"><Bot size={16} /><span>Agents</span></button>
-    <button class="btn icon ghost" title="Theme: {app.theme}" onclick={onTheme}>
+    <button class="btn icon ghost" title="Theme: {app.theme}" aria-label="Theme: {app.theme}" onclick={onTheme}>
       {#if app.theme === 'dark'}<Moon size={16} />{:else if app.theme === 'light'}<Sun size={16} />{:else}<Monitor size={16} />{/if}
     </button>
-    <button class="btn icon ghost" title="About" onclick={() => (app.aboutOpen = true)}><Info size={16} /></button>
+    <button class="btn icon ghost" title="About" aria-label="About Hindsight" onclick={() => (app.aboutOpen = true)}><Info size={16} /></button>
   </div>
 </header>
 
@@ -155,7 +155,10 @@
   .acct:hover { background: var(--surface-3); }
   .an { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ae { font-weight: 650; font-size: 12px; }
+  .actions .lbl { margin-left: 2px; }
+  .actions .btn:has(.lbl) { width: auto; padding: 0 10px; }
   @media (max-width: 1440px) { .ind span, .agents span { display: none; } }
+  @media (max-width: 1640px) { .actions .lbl { display: none; } .actions .btn:has(.lbl) { width: 30px; padding: 0; } }
   @media (max-width: 1240px) { .range, .ae { display: none; } }
   @media (max-width: 860px) { .word, .tf, .sep { display: none; } .px { display: none; } .tfsel { display: block; } .top { gap: 8px; } }
   @media (max-width: 640px) { .acct .an { display: none; } }

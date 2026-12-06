@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Hindsight · Free Pine Script v6 backtester for crypto</title>
     <meta name="description" content="Backtest Pine Script v6 strategies on the full history of 2,700+ crypto markets: Binance spot and perpetuals, Bitstamp since 2011, Coinbase since 2015. Free, no sign-up, optimizer, robustness score and an MCP server for AI agents." />
-    <meta name="theme-color" content="#07070b" />
+    <meta name="theme-color" content="#141413" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -77,105 +77,145 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav" id="top">
+    <header class="nav">
       <div class="wrap nav-in">
         <a class="brand" href="/" aria-label="Hindsight home">
-          <img src="/favicon.svg" width="30" height="30" alt="" />
+          <svg class="mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141413"/><rect x="13" y="13" width="8" height="38" fill="#ece8de"/><rect x="43" y="13" width="8" height="38" fill="#ece8de"/><path d="M10 42 L26 30 L35 36 L54 21" fill="none" stroke="#141413" stroke-width="12"/><path d="M10 42 L26 30 L35 36 L54 21" fill="none" stroke="currentColor" stroke-width="6"/></svg>
           <span>Hindsight</span>
         </a>
         <nav class="nav-links" aria-label="Sections">
-          <a href="#features">Features</a>
-          <a href="#robustness">Robustness</a>
+          <a href="#checks">The checks</a>
+          <a href="#pine">Pine</a>
+          <a href="#lab">The lab</a>
           <a href="#agents">Agents</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <a class="btn btn-sm btn-primary" href="/app">Open the app <span aria-hidden="true">→</span></a>
+        <a class="btn btn-sm" href="/app">Open the app</a>
       </div>
     </header>
 
     <main id="main">
-      <!-- HERO -->
-      <section class="hero">
-        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="grid-bg" aria-hidden="true"></div>
-        <div class="wrap hero-in">
-          <p class="pill reveal"><span class="dot"></span> Free · No sign-up · Pine Script v6</p>
-          <h1 class="reveal">Backtest Pine Script on <span class="grad">every candle</span> crypto ever printed.</h1>
-          <p class="lede reveal">
-            Hindsight runs your Pine Script v6 strategies on the full history of
-            <strong><span data-symbols>2,700+</span> crypto markets</strong>, from each market's very first day.
-            Optimise them, stress-test them for overfitting, then forward-test them live. For traders and AI agents.
-          </p>
-          <div class="cta reveal">
-            <a class="btn btn-primary btn-lg" href="/app">Start backtesting free <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost btn-lg" href="#agents">Connect your AI agent</a>
+      <section class="case" aria-labelledby="case-title">
+        <div class="wrap">
+          <dl class="case-head">
+            <div><dt>Strategy</dt><dd>EMA Cross 21/55 <span class="soft">(built-in example)</span></dd></div>
+            <div><dt>Market</dt><dd class="num">BINANCE:BTCUSDT · 1D</dd></div>
+            <div><dt>Period</dt><dd class="num">17 Aug 2017 – 6 Dec 2026</dd></div>
+            <div><dt>Bars</dt><dd class="num">3,399</dd></div>
+            <div><dt>Costs</dt><dd class="num">0.1% per fill</dd></div>
+          </dl>
+
+          <div class="case-title">
+            <h1 id="case-title"><span class="ln">It made <span class="num">+1,347%</span>.</span> <span class="ln">Hindsight calls it doubtful.</span></h1>
+            <div class="case-intro">
+              <p class="lede">
+                Hindsight backtests your Pine Script v6 on the full history of <span data-symbols>2,704</span> crypto markets,
+                then audits the result for luck, costs and curve-fitting. Free, no sign-up, for traders and AI agents.
+              </p>
+              <div class="actions">
+                <a class="btn btn-lg" href="/app">Backtest a strategy</a>
+                <a class="link-arrow" href="#agents">Connect an AI agent</a>
+              </div>
+            </div>
           </div>
 
-          <figure class="window reveal" aria-label="Bitcoin weekly chart since 2011 with an EMA 21/55 cross strategy">
-            <div class="win-bar">
-              <span class="lights"><i></i><i></i><i></i></span>
-              <span class="win-title"><b>BITSTAMP:BTCUSD</b> · 1W · <span class="muted">EMA Cross 21/55</span></span>
-              <span class="live"><span class="dot"></span><span data-last>live data</span></span>
+          <figure class="exhibit" aria-labelledby="exhibit-cap">
+            <div class="plot">
+              <canvas id="exhibit-chart" aria-hidden="true"></canvas>
+              <div class="plot-tip" id="plot-tip" hidden></div>
+              <p class="stamp" id="stamp" aria-label="Verdict: doubtful, 60 out of 100">
+                <span class="stamp-word">Doubtful</span>
+                <span class="stamp-score num">60<small>/100</small></span>
+              </p>
             </div>
-            <div class="chart-box">
-              <canvas id="hero-chart" aria-hidden="true"></canvas>
-              <div class="chart-tip" id="chart-tip" hidden></div>
-              <div class="chart-legend"><span class="lg up">EMA 21</span><span class="lg or">EMA 55</span><span class="lg buy">▲ entry</span><span class="lg sell">▼ exit</span></div>
-            </div>
-            <figcaption class="kpis">
-              <div><span>Net profit</span><b class="up">+1,347%</b></div>
-              <div><span>Profit factor</span><b>2.37</b></div>
-              <div><span>Max drawdown</span><b class="down">−50.3%</b></div>
-              <div><span>Trades</span><b>26</b></div>
-              <div><span>Engine time</span><b>473 ms</b></div>
+            <figcaption id="exhibit-cap">
+              <span class="fig-no">Exhibit A</span>
+              Daily BTC/USDT closes, log scale. The violet line is the fast EMA (21), the grey one the slow EMA (55). Shaded spans are the strategy’s 26 trades:
+              <span class="key won">won</span> and <span class="key lost">lost</span>. Candles load live from Binance.
             </figcaption>
           </figure>
-          <p class="fine reveal">KPIs: real Hindsight run of the built-in <em>EMA Cross</em> example on BINANCE:BTCUSDT daily, Aug 2017 – Dec 2026, 0.1% commission. Buy &amp; hold made +368% over the same period. Past performance is not a forecast.</p>
-        </div>
-      </section>
 
-      <!-- STATS -->
-      <section class="stats" aria-label="Hindsight in numbers">
-        <div class="wrap stats-in">
-          <div class="stat reveal"><b data-symbols>2,700+</b><span>markets with full history</span></div>
-          <div class="stat reveal"><b>2011</b><span>first BTC/USD candle (Bitstamp)</span></div>
-          <div class="stat reveal"><b>500k</b><span>bars per backtest</span></div>
-          <div class="stat reveal"><b>75+</b><span>built-in indicators</span></div>
-          <div class="stat reveal"><b>$0</b><span>no plans, no sign-up</span></div>
-        </div>
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span>Binance spot</span><span>Binance USDⓈ-M perpetuals</span><span>Bitstamp since 2011</span><span>Coinbase since 2015</span><span>Custom timeframes</span><span>Bar replay</span><span>request.security</span><span>Real perpetual funding</span><span>MCP server</span><span>OpenAPI</span>
-            <span>Binance spot</span><span>Binance USDⓈ-M perpetuals</span><span>Bitstamp since 2011</span><span>Coinbase since 2015</span><span>Custom timeframes</span><span>Bar replay</span><span>request.security</span><span>Real perpetual funding</span><span>MCP server</span><span>OpenAPI</span>
+          <div class="findings">
+            <section aria-labelledby="against">
+              <h2 id="against" class="find-h"><svg class="g g-warn" aria-hidden="true"><use href="#i-warn"/></svg>Against it</h2>
+              <ol>
+                <li>Only 26 closed trades: too few to tell skill from luck.</li>
+                <li>Without its best three trades it would have made <span class="num neg">−32%</span>.</li>
+                <li>In bear years it lost <span class="num neg">59%</span>; in bull years it made <span class="num">+3,410%</span> while buy &amp; hold made <span class="num">+6,960%</span>.</li>
+              </ol>
+            </section>
+            <section aria-labelledby="for">
+              <h2 id="for" class="find-h"><svg class="g g-pass" aria-hidden="true"><use href="#i-pass"/></svg>For it</h2>
+              <ol>
+                <li>With double fees and realistic slippage it still makes <span class="num">+1,227%</span>.</li>
+                <li>All 12 nearby parameter settings are profitable.</li>
+                <li>On the untouched reserve period, Feb 2024 – Dec 2026, it made <span class="num">+11%</span> while buy &amp; hold lost <span class="num neg">17%</span>.</li>
+              </ol>
+            </section>
           </div>
         </div>
       </section>
 
-      <!-- CODE → RESULT -->
-      <section class="section" id="how">
-        <div class="wrap split">
-          <div class="split-copy reveal">
-            <p class="eyebrow">Write Pine. Get the truth.</p>
-            <h2>Paste the script you already have. See how it really did.</h2>
+      <section class="block" id="checks" aria-labelledby="checks-title">
+        <div class="wrap">
+          <div class="block-head">
+            <h2 id="checks-title">Eight checks. One verdict, with its reasons.</h2>
             <p>
-              Hindsight speaks native Pine Script v6 with TradingView-style broker emulation, so the strategy you wrote
-              for your charts runs as-is: <code>strategy.entry</code>, <code>request.security</code>, inputs, plots, drawings and tables.
+              Any strategy looks genius in hindsight. The robustness report runs the same eight tests on every strategy, scores it out of 100
+              and answers in plain words: <b>reliable</b>, <b>doubtful</b>, <b>likely overfit</b> or <b>not profitable</b>.
+              This is the complete report for the case above.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="report">
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col" class="r">Score</th><th scope="col">Finding</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Years and market regimes</th><td><span class="st warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warning</span></td><td class="r num">10.7 / 15</td><td>6 of 9 years profitable; 4 beat buy &amp; hold at the same exposure. Bear years: −59% (buy &amp; hold −95%).</td></tr>
+                <tr><th scope="row">Higher costs</th><td><span class="st pass"><svg aria-hidden="true"><use href="#i-pass"/></svg>Pass</span></td><td class="r num">10 / 10</td><td>Double fees and realistic slippage still leave +1,227%, 91% of the base return.</td></tr>
+                <tr><th scope="row">Nearby parameters</th><td><span class="st pass"><svg aria-hidden="true"><use href="#i-pass"/></svg>Pass</span></td><td class="r num">20 / 20</td><td>All 12 nearby settings are profitable; 92% keep at least half of the base return.</td></tr>
+                <tr><th scope="row">Other markets</th><td><span class="st pass"><svg aria-hidden="true"><use href="#i-pass"/></svg>Pass</span></td><td class="r num">13.5 / 15</td><td>Profitable on 4 of 5 other markets; loses 51% on XRPUSDT.</td></tr>
+                <tr><th scope="row">Benchmarks</th><td><span class="st pass"><svg aria-hidden="true"><use href="#i-pass"/></svg>Pass</span></td><td class="r num">10 / 10</td><td>+1,347% against buy &amp; hold +922%, exposure-matched buy &amp; hold +446% and T-bills +28%.</td></tr>
+                <tr><th scope="row">Profit concentration</th><td><span class="st warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warning</span></td><td class="r num">5 / 10</td><td>Without its best 3 trades: −32%. Without its best month (May 2019): +800%.</td></tr>
+                <tr><th scope="row">Development vs reserve</th><td><span class="st pass"><svg aria-hidden="true"><use href="#i-pass"/></svg>Pass</span></td><td class="r num">8 / 10</td><td>Reserve period +11% (buy &amp; hold −17%); development period +495%.</td></tr>
+                <tr><th scope="row">Luck vs skill</th><td><span class="st pass"><svg aria-hidden="true"><use href="#i-pass"/></svg>Pass</span></td><td class="r num">10 / 10</td><td>Deflated Sharpe 0.91 against 0.00 expected from luck, assuming this is the only variant tried.</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Score</th><td><span class="st doubt">Doubtful</span></td><td class="r num">60 / 100</td><td>Too few trades and too much of the profit in three of them. Robust to costs and settings.</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="note">
+            Hindsight also counts how many variants of an idea you have tried in your browser and deflates the Sharpe ratio to match:
+            the hundredth tweak that finally works is usually luck.
+            <a class="link-arrow" href="/app">Audit your own strategy</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="block" id="pine" aria-labelledby="pine-title">
+        <div class="wrap split">
+          <div class="split-copy">
+            <h2 id="pine-title">Paste the Pine you already have.</h2>
+            <p>
+              Hindsight runs native Pine Script v6 with TradingView-style broker emulation, so a strategy written for your charts runs as is:
+              <code>strategy.entry</code>, <code>request.security</code>, inputs, plots, drawings and tables.
             </p>
             <ol class="steps">
-              <li><b>Pick any market.</b> Search 2,700+ pairs by coin name, spot or perpetual, on any timeframe, even custom ones.</li>
-              <li><b>Paste your strategy.</b> The editor validates Pine as you type and draws your plots on the chart.</li>
-              <li><b>Read the report.</b> Equity vs buy &amp; hold, drawdown, long/short split, monthly returns and every trade, exportable to CSV.</li>
+              <li><b>Pick a market.</b> Search <span data-symbols>2,704</span> spot and perpetual pairs by coin name, on any timeframe, including custom ones.</li>
+              <li><b>Paste the strategy.</b> The editor checks Pine as you type and draws your plots on the chart.</li>
+              <li><b>Read the report.</b> Equity against buy &amp; hold, drawdown, long/short split, monthly returns and every trade, exportable to CSV.</li>
             </ol>
           </div>
-          <div class="code-stack reveal">
-            <div class="code-card">
-              <div class="code-head"><span class="lights"><i></i><i></i><i></i></span><span>ema_cross.pine</span></div>
-<pre class="code" aria-label="Pine Script example"><code><span class="c">//@version=6</span>
-<span class="f">strategy</span>(<span class="s">"EMA Cross"</span>, overlay=<span class="k">true</span>, initial_capital=<span class="n">10000</span>,
+          <div class="sheet">
+            <div class="sheet-head"><span>ema_cross.pine</span><span class="soft">the strategy in Exhibit A</span></div>
+<pre class="code" aria-label="Pine Script source of the EMA Cross example"><code><span class="c">//@version=6</span>
+<span class="f">strategy</span>(<span class="s">"EMA Cross"</span>, overlay=<span class="k">true</span>,
+     initial_capital=<span class="n">10000</span>,
+     default_qty_type=strategy.percent_of_equity,
+     default_qty_value=<span class="n">100</span>,
+     commission_type=strategy.commission.percent,
      commission_value=<span class="n">0.1</span>)
 
-fastLen = <span class="f">input.int</span>(<span class="n">21</span>, <span class="s">"Fast length"</span>)
-slowLen = <span class="f">input.int</span>(<span class="n">55</span>, <span class="s">"Slow length"</span>)
+fastLen = <span class="f">input.int</span>(<span class="n">21</span>, <span class="s">"Fast length"</span>, minval=<span class="n">1</span>)
+slowLen = <span class="f">input.int</span>(<span class="n">55</span>, <span class="s">"Slow length"</span>, minval=<span class="n">2</span>)
 fast = <span class="f">ta.ema</span>(close, fastLen)
 slow = <span class="f">ta.ema</span>(close, slowLen)
 
@@ -183,160 +223,88 @@ slow = <span class="f">ta.ema</span>(close, slowLen)
     <span class="f">strategy.entry</span>(<span class="s">"Long"</span>, strategy.long)
 <span class="k">if</span> <span class="f">ta.crossunder</span>(fast, slow)
     <span class="f">strategy.close</span>(<span class="s">"Long"</span>)</code></pre>
-            </div>
-            <div class="result-card">
-              <div class="rc-head"><span>Strategy tester</span><span class="tag">BTCUSDT · 1D · 3,399 bars</span></div>
-              <svg class="equity" viewBox="0 0 400 120" preserveAspectRatio="none" aria-label="Equity curve versus buy and hold, log scale">
-                <defs><linearGradient id="eqg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b6bff" stop-opacity=".45"/><stop offset="1" stop-color="#6b6bff" stop-opacity="0"/></linearGradient></defs>
-                <path d="M0.0,85.7 L2.4,85.7 L4.7,85.7 L7.1,85.7 L9.4,85.7 L11.8,85.7 L14.1,85.7 L16.5,85.7 L18.8,85.7 L21.2,85.7 L23.5,85.7 L25.9,85.7 L28.3,85.7 L30.6,84.4 L33.0,88.8 L35.3,88.8 L37.7,88.8 L40.0,88.8 L42.4,95.6 L44.7,95.6 L47.1,98.2 L49.4,98.2 L51.8,98.2 L54.1,98.2 L56.5,98.2 L58.9,98.2 L61.2,98.2 L63.6,98.2 L65.9,98.3 L68.3,97.2 L70.6,90.2 L73.0,89.8 L75.3,78.6 L77.7,79.7 L80.0,67.7 L82.4,71.1 L84.8,67.5 L87.1,73.1 L89.5,73.5 L91.8,73.5 L94.2,73.5 L96.5,73.5 L98.9,73.5 L101.2,73.5 L103.6,71.3 L105.9,70.2 L108.3,68.9 L110.7,74.2 L113.0,74.2 L115.4,74.2 L117.7,72.7 L120.1,72.1 L122.4,71.8 L124.8,72.8 L127.1,68.0 L129.5,66.9 L131.8,69.8 L134.2,71.3 L136.6,69.9 L138.9,63.2 L141.3,58.6 L143.6,51.7 L146.0,37.3 L148.3,42.2 L150.7,30.5 L153.0,28.8 L155.4,27.5 L157.7,28.5 L160.1,27.2 L162.4,33.2 L164.8,33.2 L167.2,33.2 L169.5,33.2 L171.9,29.6 L174.2,25.7 L176.6,30.9 L178.9,25.4 L181.3,25.4 L183.6,27.1 L186.0,31.2 L188.3,31.2 L190.7,31.2 L193.1,31.2 L195.4,31.2 L197.8,31.2 L200.1,34.0 L202.5,33.7 L204.8,33.7 L207.2,33.7 L209.5,33.7 L211.9,33.7 L214.2,33.7 L216.6,33.7 L219.0,33.7 L221.3,33.7 L223.7,33.7 L226.0,41.4 L228.4,41.4 L230.7,41.4 L233.1,40.4 L235.4,37.6 L237.8,37.4 L240.1,32.6 L242.5,32.3 L244.8,31.1 L247.2,33.4 L249.6,33.4 L251.9,33.3 L254.3,33.5 L256.6,34.2 L259.0,36.6 L261.3,36.6 L263.7,36.6 L266.0,32.9 L268.4,31.8 L270.7,27.4 L273.1,26.7 L275.5,27.5 L277.8,26.7 L280.2,22.3 L282.5,13.1 L284.9,15.4 L287.2,15.0 L289.6,18.2 L291.9,17.9 L294.3,19.4 L296.6,19.8 L299.0,20.4 L301.4,23.3 L303.7,23.3 L306.1,23.3 L308.4,21.2 L310.8,18.2 L313.1,12.2 L315.5,11.7 L317.8,12.4 L320.2,10.6 L322.5,12.2 L324.9,12.1 L327.3,12.1 L329.6,12.1 L332.0,11.4 L334.3,8.6 L336.7,9.4 L339.0,8.5 L341.4,6.2 L343.7,6.3 L346.1,8.4 L348.4,9.9 L350.8,11.7 L353.1,12.8 L355.5,12.8 L357.9,12.8 L360.2,12.8 L362.6,12.8 L364.9,12.8 L367.3,12.8 L369.6,12.8 L372.0,12.8 L374.3,12.3 L376.7,13.3 L379.0,14.9 L381.4,14.9 L383.8,14.9 L386.1,14.9 L388.5,13.2 L390.8,12.0 L393.2,11.6 L395.5,13.3 L397.9,13.8 L400.0,13.8 L400,120 L0,120Z" fill="url(#eqg)"/>
-                <path d="M0.0,85.7 L2.4,85.7 L4.7,85.7 L7.1,85.7 L9.4,85.7 L11.8,85.7 L14.1,85.7 L16.5,85.7 L18.8,85.7 L21.2,85.7 L23.5,85.7 L25.9,85.7 L28.3,85.7 L30.6,84.3 L33.0,91.0 L35.3,96.0 L37.7,95.1 L40.0,90.5 L42.4,96.0 L44.7,92.4 L47.1,94.1 L49.4,96.2 L51.8,95.7 L54.1,104.7 L56.5,112.3 L58.9,109.6 L61.2,110.6 L63.6,110.6 L65.9,109.5 L68.3,108.3 L70.6,101.4 L73.0,101.0 L75.3,89.8 L77.7,90.8 L80.0,78.9 L82.4,82.2 L84.8,78.7 L87.1,84.3 L89.5,82.9 L91.8,90.1 L94.2,85.7 L96.5,88.0 L98.9,91.7 L101.2,92.4 L103.6,87.0 L105.9,85.8 L108.3,84.5 L110.7,101.3 L113.0,94.2 L115.4,91.4 L117.7,85.5 L120.1,84.9 L122.4,84.6 L124.8,85.7 L127.1,80.8 L129.5,79.7 L131.8,82.7 L134.2,81.6 L136.6,78.9 L138.9,72.1 L141.3,67.5 L143.6,60.6 L146.0,46.2 L148.3,51.2 L150.7,39.5 L153.0,37.8 L155.4,36.5 L157.7,37.4 L160.1,36.2 L162.4,49.4 L164.8,47.6 L167.2,50.8 L169.5,46.7 L171.9,43.3 L174.2,39.4 L176.6,44.5 L178.9,35.0 L181.3,35.0 L183.6,36.7 L186.0,41.2 L188.3,42.3 L190.7,48.9 L193.1,44.8 L195.4,46.9 L197.8,43.7 L200.1,46.3 L202.5,47.9 L204.8,54.8 L207.2,57.3 L209.5,65.9 L211.9,61.5 L214.2,60.1 L216.6,64.9 L219.0,66.5 L221.3,66.1 L223.7,64.1 L226.0,69.8 L228.4,69.1 L230.7,69.9 L233.1,64.0 L235.4,61.2 L237.8,61.0 L240.1,56.2 L242.5,55.9 L244.8,54.7 L247.2,57.0 L249.6,57.5 L251.9,54.0 L254.3,54.1 L256.6,54.9 L259.0,57.9 L261.3,57.3 L263.7,56.4 L266.0,50.5 L268.4,49.5 L270.7,45.0 L273.1,44.3 L275.5,45.1 L277.8,44.3 L280.2,39.9 L282.5,30.7 L284.9,33.0 L287.2,32.7 L289.6,34.7 L291.9,32.1 L294.3,33.6 L296.6,36.6 L299.0,33.4 L301.4,35.8 L303.7,36.7 L306.1,33.9 L308.4,31.9 L310.8,28.8 L313.1,22.8 L315.5,22.3 L317.8,23.0 L320.2,21.3 L322.5,22.8 L324.9,25.6 L327.3,26.2 L329.6,26.0 L332.0,22.5 L334.3,19.6 L336.7,20.5 L339.0,19.5 L341.4,17.2 L343.7,17.3 L346.1,18.9 L348.4,19.3 L350.8,18.9 L353.1,19.9 L355.5,25.4 L357.9,24.4 L360.2,24.5 L362.6,24.6 L364.9,32.4 L367.3,31.9 L369.6,30.9 L372.0,31.0 L374.3,28.1 L376.7,29.2 L379.0,33.8 L381.4,35.4 L383.8,32.6 L386.1,33.7 L388.5,28.4 L390.8,27.3 L393.2,26.8 L395.5,28.5 L397.9,34.0 L400.0,44.2" fill="none" stroke="rgba(235,235,245,.35)" stroke-width="1.3" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
-                <path class="eq-line" d="M0.0,85.7 L2.4,85.7 L4.7,85.7 L7.1,85.7 L9.4,85.7 L11.8,85.7 L14.1,85.7 L16.5,85.7 L18.8,85.7 L21.2,85.7 L23.5,85.7 L25.9,85.7 L28.3,85.7 L30.6,84.4 L33.0,88.8 L35.3,88.8 L37.7,88.8 L40.0,88.8 L42.4,95.6 L44.7,95.6 L47.1,98.2 L49.4,98.2 L51.8,98.2 L54.1,98.2 L56.5,98.2 L58.9,98.2 L61.2,98.2 L63.6,98.2 L65.9,98.3 L68.3,97.2 L70.6,90.2 L73.0,89.8 L75.3,78.6 L77.7,79.7 L80.0,67.7 L82.4,71.1 L84.8,67.5 L87.1,73.1 L89.5,73.5 L91.8,73.5 L94.2,73.5 L96.5,73.5 L98.9,73.5 L101.2,73.5 L103.6,71.3 L105.9,70.2 L108.3,68.9 L110.7,74.2 L113.0,74.2 L115.4,74.2 L117.7,72.7 L120.1,72.1 L122.4,71.8 L124.8,72.8 L127.1,68.0 L129.5,66.9 L131.8,69.8 L134.2,71.3 L136.6,69.9 L138.9,63.2 L141.3,58.6 L143.6,51.7 L146.0,37.3 L148.3,42.2 L150.7,30.5 L153.0,28.8 L155.4,27.5 L157.7,28.5 L160.1,27.2 L162.4,33.2 L164.8,33.2 L167.2,33.2 L169.5,33.2 L171.9,29.6 L174.2,25.7 L176.6,30.9 L178.9,25.4 L181.3,25.4 L183.6,27.1 L186.0,31.2 L188.3,31.2 L190.7,31.2 L193.1,31.2 L195.4,31.2 L197.8,31.2 L200.1,34.0 L202.5,33.7 L204.8,33.7 L207.2,33.7 L209.5,33.7 L211.9,33.7 L214.2,33.7 L216.6,33.7 L219.0,33.7 L221.3,33.7 L223.7,33.7 L226.0,41.4 L228.4,41.4 L230.7,41.4 L233.1,40.4 L235.4,37.6 L237.8,37.4 L240.1,32.6 L242.5,32.3 L244.8,31.1 L247.2,33.4 L249.6,33.4 L251.9,33.3 L254.3,33.5 L256.6,34.2 L259.0,36.6 L261.3,36.6 L263.7,36.6 L266.0,32.9 L268.4,31.8 L270.7,27.4 L273.1,26.7 L275.5,27.5 L277.8,26.7 L280.2,22.3 L282.5,13.1 L284.9,15.4 L287.2,15.0 L289.6,18.2 L291.9,17.9 L294.3,19.4 L296.6,19.8 L299.0,20.4 L301.4,23.3 L303.7,23.3 L306.1,23.3 L308.4,21.2 L310.8,18.2 L313.1,12.2 L315.5,11.7 L317.8,12.4 L320.2,10.6 L322.5,12.2 L324.9,12.1 L327.3,12.1 L329.6,12.1 L332.0,11.4 L334.3,8.6 L336.7,9.4 L339.0,8.5 L341.4,6.2 L343.7,6.3 L346.1,8.4 L348.4,9.9 L350.8,11.7 L353.1,12.8 L355.5,12.8 L357.9,12.8 L360.2,12.8 L362.6,12.8 L364.9,12.8 L367.3,12.8 L369.6,12.8 L372.0,12.8 L374.3,12.3 L376.7,13.3 L379.0,14.9 L381.4,14.9 L383.8,14.9 L386.1,14.9 L388.5,13.2 L390.8,12.0 L393.2,11.6 L395.5,13.3 L397.9,13.8 L400.0,13.8" fill="none" stroke="#8b8bff" stroke-width="2" pathLength="1200" vector-effect="non-scaling-stroke"/>
-              </svg>
-              <div class="eq-legend"><span class="e1">Strategy</span><span class="e2">Buy &amp; hold</span><span class="muted">log scale</span></div>
-              <dl class="rc-grid">
-                <div><dt>CAGR</dt><dd class="up">33.3%</dd></div>
-                <div><dt>Win rate</dt><dd>38.5%</dd></div>
-                <div><dt>Exposure</dt><dd>48.4%</dd></div>
-                <div><dt>Sortino</dt><dd>0.56</dd></div>
-                <div><dt>Largest win</dt><dd class="up">$63,505</dd></div>
-                <div><dt>Commission</dt><dd>$3,656</dd></div>
-              </dl>
-              <p class="rc-note">Real Hindsight run, Aug 2017 – Dec 2026. Note the drawdown: Hindsight shows it to you before the market does.</p>
-            </div>
+            <dl class="tester">
+              <div><dt>Net profit</dt><dd class="num">+134,737 USD <span class="soft">+1,347%</span></dd></div>
+              <div><dt>Max drawdown</dt><dd class="num neg">61,761 USD <span class="soft">50.3%</span></dd></div>
+              <div><dt>Profit factor</dt><dd class="num">2.37</dd></div>
+              <div><dt>Win rate</dt><dd class="num">38.5% <span class="soft">of 26</span></dd></div>
+              <div><dt>CAGR</dt><dd class="num">33.3%</dd></div>
+              <div><dt>Commission paid</dt><dd class="num">3,656 USD</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- FEATURES BENTO -->
-      <section class="section" id="features">
+      <section class="block" id="lab" aria-labelledby="lab-title">
         <div class="wrap">
-          <div class="sec-head reveal">
-            <p class="eyebrow">Everything in one tab</p>
-            <h2>A complete research desk. No plan, no paywall.</h2>
+          <div class="block-head">
+            <h2 id="lab-title">Everything else in the lab.</h2>
+            <p>No plans, no paywall, no bar limit. One tab in the browser.</p>
           </div>
-          <div class="bento">
-            <article class="card c-wide reveal">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg></div>
-              <h3>Full history, from day one</h3>
-              <p>Every market starts at its first candle: Binance spot and USDⓈ-M perpetuals, Bitstamp BTC/USD since 2011 and Coinbase since 2015. No 5,000-bar ceiling, no "upgrade to see more".</p>
-              <div class="timeline" aria-hidden="true">
-                <span style="--x:0%">2011<small>Bitstamp</small></span><span style="--x:29%">2015<small>Coinbase</small></span><span style="--x:44%">2017<small>Binance</small></span><span style="--x:63%">2019<small>Perps</small></span><span style="--x:100%">today</span>
-              </div>
-            </article>
-            <article class="card reveal">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
-              <h3>Native Pine Script v6</h3>
-              <p>Strategies with broker emulation, indicators, <code>request.security</code>, drawings, tables, bar replay and custom timeframes, powered by PineTS.</p>
-            </article>
-            <article class="card reveal">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-              <h3>Strategy tester</h3>
-              <p>KPIs, equity vs buy &amp; hold, drawdown, long/short breakdown, monthly returns and a trade list with CSV export.</p>
-            </article>
-            <article class="card reveal">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div>
-              <h3>Optimizer with out-of-sample</h3>
-              <p>Sweep your inputs, then check the winners on data the optimizer never saw, so the best result is not just the luckiest one.</p>
-            </article>
-            <article class="card reveal">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
-              <h3>Demo accounts &amp; forward tests</h3>
-              <p>Paper-trade with live prices, maker/taker fees, slippage, leverage and real perpetual funding, or let a Pine strategy trade every closed bar, 24/7.</p>
-            </article>
-            <article class="card c-full reveal">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8M14 7h7v7"/></svg></div>
-              <h3>75+ indicators and every drawing tool</h3>
-              <p>Built-in indicators plus Pine ones like auto Fibonacci and pivots. Every Fibonacci, Gann and pattern tool, saved per symbol.</p>
-              <div class="chips" aria-hidden="true"><span>RSI</span><span>MACD</span><span>Supertrend</span><span>Bollinger</span><span>VWAP</span><span>Ichimoku</span><span>ATR</span><span>Auto Fib</span><span>Pivots</span><span>Gann fan</span><span>XABCD</span><span>+60 more</span></div>
-            </article>
-          </div>
+          <dl class="ledger">
+            <div class="row-data">
+              <dt>Full history</dt>
+              <dd>
+                <p>Every market starts at its first candle. Binance spot and USD-M perpetuals, Bitstamp BTC/USD since 2011, Coinbase since 2015. Up to 500,000 bars in a single backtest.</p>
+                <ol class="ruler" aria-label="Where the data starts">
+                  <li style="--x:0"><b class="num">2011</b> Bitstamp</li>
+                  <li style="--x:.22"><b class="num">2015</b> Coinbase</li>
+                  <li style="--x:.39"><b class="num">2017</b> Binance spot</li>
+                  <li style="--x:.53"><b class="num">2019</b> Binance perpetuals</li>
+                  <li style="--x:1"><b>today</b></li>
+                </ol>
+              </dd>
+            </div>
+            <div><dt>Pine Script v6</dt><dd><p>Strategies with broker emulation, indicators, <code>request.security</code>, drawings, tables and custom timeframes, through the open-source PineTS engine.</p></dd></div>
+            <div><dt>Strategy tester</dt><dd><p>KPIs, equity against buy &amp; hold, drawdown, long/short breakdown, monthly returns and a trade list with CSV export.</p></dd></div>
+            <div><dt>Optimizer</dt><dd><p>Sweeps your inputs, then checks the winners on data the optimizer never saw, so the best result is not just the luckiest one.</p></dd></div>
+            <div><dt>Bar replay</dt><dd><p>Click any candle to hide the future and step through the market bar by bar, at up to 25× speed.</p></dd></div>
+            <div><dt>Demo accounts</dt><dd><p>Paper-trade with live prices, maker/taker fees, slippage, leverage and real perpetual funding, or let a Pine strategy trade every closed bar, around the clock.</p></dd></div>
+            <div><dt>Indicators &amp; drawings</dt><dd><p>75+ built-in indicators plus Pine ones like auto Fibonacci and pivots. Every Fibonacci, Gann and pattern tool, saved per symbol.</p></dd></div>
+          </dl>
         </div>
       </section>
 
-      <!-- ROBUSTNESS -->
-      <section class="section robust" id="robustness">
-        <div class="wrap split split-rev">
-          <div class="gauge-card reveal" aria-label="Example robustness report">
-            <div class="gauge">
-              <svg viewBox="0 0 200 120" aria-hidden="true">
-                <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ff453a"/><stop offset=".5" stop-color="#ff9f0a"/><stop offset="1" stop-color="#30d158"/></linearGradient></defs>
-                <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14" stroke-linecap="round"/>
-                <path class="gauge-arc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" pathLength="100"/>
-              </svg>
-              <div class="gauge-val"><b>0–100</b><span>robustness score</span></div>
-            </div>
-            <ul class="checks">
-              <li><i class="ok"></i>Years and market regimes</li>
-              <li><i class="ok"></i>Double trading costs</li>
-              <li><i class="warn"></i>Nearby parameters</li>
-              <li><i class="ok"></i>Other markets</li>
-              <li><i class="ok"></i>Buy &amp; hold, exposure-matched and T-bill benchmarks</li>
-              <li><i class="warn"></i>Profit concentration</li>
-              <li><i class="ok"></i>Development / reserve split</li>
-              <li><i class="bad"></i>Deflated Sharpe vs. trials</li>
+      <section class="block" id="agents" aria-labelledby="agents-title">
+        <div class="wrap split">
+          <div class="split-copy">
+            <h2 id="agents-title">Hand the case to your agent.</h2>
+            <p>
+              Hindsight ships an MCP server, a REST API with an OpenAPI spec and a Pine Script guide written for language models.
+              Agents can search markets, backtest, optimise, score robustness and run demo accounts. No key needed.
+            </p>
+            <ul class="endpoints">
+              <li><a href="/llms.txt"><code>/llms.txt</code></a> Pine guide for language models</li>
+              <li><a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a> OpenAPI spec</li>
+              <li><a href="/api/v1/examples"><code>/api/v1/examples</code></a> Example strategies</li>
             </ul>
-            <div class="verdicts" aria-hidden="true"><span class="v-ok">reliable</span><span class="v-warn">doubtful</span><span class="v-bad">likely overfit</span><span class="v-mute">not profitable</span></div>
           </div>
-          <div class="split-copy reveal">
-            <p class="eyebrow">The name is the point</p>
-            <h2>Any strategy looks genius in hindsight. Find out if yours is.</h2>
-            <p>
-              Curve-fitting is the silent killer of trading systems. Hindsight's robustness report runs eight independent checks
-              and answers in plain language: <b>reliable</b>, <b>doubtful</b>, <b>likely overfit</b> or <b>not profitable</b>, with the reasons.
-            </p>
-            <p>
-              It even counts how many variants of an idea you have tried and deflates the Sharpe ratio accordingly, because the
-              hundredth tweak that finally works is usually luck.
-            </p>
-            <a class="btn btn-ghost" href="/app">Stress-test a strategy <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- AGENTS -->
-      <section class="section" id="agents">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <p class="eyebrow">Built for AI agents</p>
-            <h2>Give your agent a quant lab in one line.</h2>
-            <p class="sub">Hindsight ships an MCP server, a REST API with OpenAPI and a Pine Script guide written for language models. Agents can search markets, backtest, optimise, score robustness and run demo accounts.</p>
-          </div>
-          <div class="agents reveal">
+          <div class="sheet term-sheet">
             <div class="tabs" role="tablist" aria-label="Connection method">
-              <button role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
-              <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
-              <button role="tab" aria-selected="false" data-tab="rest">REST</button>
+              <button role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true" data-tab="claude">Claude Code</button>
+              <button role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1" data-tab="codex">Codex</button>
+              <button role="tab" id="tab-rest" aria-controls="panel-rest" aria-selected="false" tabindex="-1" data-tab="rest">REST</button>
+              <button class="copy" type="button">Copy</button>
             </div>
-            <div class="term">
-              <button class="copy" type="button" aria-label="Copy command">Copy</button>
-              <pre data-panel="claude"><span class="p">$</span> claude mcp add --transport http hindsight https://hindsight.aminox.dev/mcp</pre>
-              <pre data-panel="codex" hidden><span class="c"># ~/.codex/config.toml</span>
+            <pre role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" data-panel="claude"><span class="p">$</span> claude mcp add --transport http hindsight https://hindsight.aminox.dev/mcp</pre>
+            <pre role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" data-panel="codex" hidden><span class="c"># ~/.codex/config.toml</span>
 [mcp_servers.hindsight]
 url = <span class="s">"https://hindsight.aminox.dev/mcp"</span></pre>
-              <pre data-panel="rest" hidden><span class="p">$</span> curl https://hindsight.aminox.dev/api/v1/openapi.json
+            <pre role="tabpanel" id="panel-rest" aria-labelledby="tab-rest" data-panel="rest" hidden><span class="p">$</span> curl https://hindsight.aminox.dev/api/v1/openapi.json
 <span class="p">$</span> curl https://hindsight.aminox.dev/llms.txt</pre>
-            </div>
-            <div class="agent-links">
-              <a href="/llms.txt">/llms.txt <span>Pine guide for LLMs</span></a>
-              <a href="/api/v1/openapi.json">/api/v1/openapi.json <span>OpenAPI spec</span></a>
-              <a href="/api/v1/examples">/api/v1/examples <span>Example strategies</span></a>
-            </div>
+            <p class="copied" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="section" id="faq">
-        <div class="wrap faq-wrap">
-          <div class="sec-head reveal">
-            <p class="eyebrow">FAQ</p>
-            <h2>Questions, answered.</h2>
-          </div>
-          <div class="faq reveal">
-            <details open><summary>Is Hindsight free?</summary><p>Yes. There are no plans, no paywalled features and no bar limits on the history. A single backtest can process up to 500,000 bars.</p></details>
+      <section class="block" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq">
+            <details><summary>Is Hindsight free?</summary><p>Yes. There are no plans, no paywalled features and no limit on history. A single backtest can process up to 500,000 bars.</p></details>
             <details><summary>Do I need an account?</summary><p>No. Open the app and start backtesting. Demo accounts and forward tests use an optional private workspace key that lives in your browser.</p></details>
             <details><summary>Which Pine Script version does it run?</summary><p>Pine Script v6, through the open-source PineTS engine: strategies with broker emulation, indicators, <code>request.security</code>, drawings, tables, bar replay and custom timeframes.</p></details>
-            <details><summary>Where does the market data come from?</summary><p>Directly from the exchanges, from each market's first day: Binance spot and USDⓈ-M perpetuals, Bitstamp (BTC/USD since 2011) and Coinbase (since 2015). More than 2,700 markets, searchable by coin name.</p></details>
+            <details><summary>Where does the market data come from?</summary><p>Directly from the exchanges, from each market’s first day: Binance spot and USD-M perpetuals, Bitstamp (BTC/USD since 2011) and Coinbase (since 2015). <span data-symbols>2,704</span> markets, searchable by coin name.</p></details>
             <details><summary>Can AI agents use Hindsight?</summary><p>Yes. Connect any MCP client to <code>https://hindsight.aminox.dev/mcp</code>, call the REST API documented at <a href="/api/v1/openapi.json">/api/v1/openapi.json</a>, or point your model at <a href="/llms.txt">/llms.txt</a>.</p></details>
             <details><summary>Is Hindsight affiliated with TradingView?</summary><p>No. Pine Script® is a trademark of TradingView, Inc. Hindsight is an independent, open-source project licensed under AGPL-3.0. Source code on <a href="https://github.com/amintikk/hindsight">GitHub</a>.</p></details>
             <details><summary>Does Hindsight trade real money?</summary><p>No. Hindsight only runs backtests, paper-trading demo accounts and forward tests with simulated fees, slippage and funding. Nothing connects to a real exchange account.</p></details>
@@ -344,26 +312,27 @@ url = <span class="s">"https://hindsight.aminox.dev/mcp"</span></pre>
         </div>
       </section>
 
-      <!-- FINAL CTA -->
-      <section class="final">
-        <div class="wrap final-in reveal">
-          <img src="/favicon.svg" width="64" height="64" alt="" />
-          <h2>Stop guessing. Start testing.</h2>
-          <p>Your next strategy is one paste away from its first honest backtest.</p>
-          <a class="btn btn-primary btn-lg" href="/app">Open Hindsight <span aria-hidden="true">→</span></a>
+      <section class="close" aria-labelledby="close-title">
+        <div class="wrap close-in">
+          <h2 id="close-title">Open a case on your own strategy.</h2>
+          <p>Paste a Pine Script, pick a market, read the verdict.</p>
+          <a class="btn btn-lg" href="/app">Backtest a strategy</a>
         </div>
       </section>
     </main>
 
     <footer class="foot">
       <div class="wrap foot-in">
-        <div class="brand"><img src="/favicon.svg" width="22" height="22" alt="" /><span>Hindsight</span></div>
-        <nav aria-label="Footer">
-          <a href="/app">App</a><a href="/llms.txt">LLM guide</a><a href="/api/v1/openapi.json">API</a><a href="https://github.com/amintikk/hindsight">GitHub</a>
-        </nav>
+        <span class="brand small"><svg class="mark" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#141413"/><rect x="13" y="13" width="8" height="38" fill="#ece8de"/><rect x="43" y="13" width="8" height="38" fill="#ece8de"/><path d="M10 42 L26 30 L35 36 L54 21" fill="none" stroke="#141413" stroke-width="12"/><path d="M10 42 L26 30 L35 36 L54 21" fill="none" stroke="currentColor" stroke-width="6"/></svg>Hindsight</span>
+        <nav aria-label="Footer"><a href="/app">App</a><a href="/llms.txt">LLM guide</a><a href="/api/v1/openapi.json">API</a><a href="https://github.com/amintikk/hindsight">GitHub</a></nav>
         <p>Educational research tool. Backtests describe the past and are not financial advice. Pine Script® is a trademark of TradingView, Inc.; Hindsight is not affiliated with TradingView.</p>
       </div>
     </footer>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-pass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.3 2.8 2.8 5.6-6"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.2M12 17.2h.01"/></symbol>
+    </svg>
 
     <script type="module" src="/src/landing.ts"></script>
   </body>

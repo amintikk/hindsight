@@ -71,7 +71,7 @@
   .nav { position: relative; z-index: 60; flex: none; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hairline); }
   .glow { position: absolute; top: 6px; left: 6px; width: calc((100% - 12px) / 5); height: 50px; transform: translateX(calc(var(--i) * 100%)); transition: transform .42s var(--ease); pointer-events: none; display: grid; place-items: center; }
   .glow::before { content: ''; width: 58px; height: 100%; border-radius: 14px; background: var(--accent-soft); }
-  button { position: relative; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-3); font-size: 10.5px; font-weight: 600; letter-spacing: -0.005em; transition: color .25s, transform .3s var(--spring); -webkit-tap-highlight-color: transparent; }
+  button { position: relative; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-3); font-size: 11.5px; font-weight: 600; transition: color .25s, transform .3s var(--spring); -webkit-tap-highlight-color: transparent; }
   button:active { transform: scale(0.92); }
   button.on { color: var(--accent); }
   .dot { position: absolute; top: 7px; right: calc(50% - 16px); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
